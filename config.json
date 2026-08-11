@@ -1,0 +1,23 @@
+{
+  "discord-token": "your-bot-token-here",
+  "public-ip": "36.255.110.120",
+  "servers": [
+    {
+      "name": "minecraft",
+      "host": "192.168.1.110",
+      "ssh-user": "username",
+      "ssh-password": "password",
+      "container-name": "minecraft",
+      "port": 25565
+    },
+    {
+      "name": "valheim",
+      "host": "192.168.1.111",
+      "ssh-user": "username",
+      "ssh-password": "password",
+      "container-name": "valheim",
+      "port": 2456,
+      "public-port": 2457
+    }
+  ]
+}
