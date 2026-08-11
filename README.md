@@ -1,6 +1,7 @@
 # Aviary
 
 A Discord bot that manages game server Docker containers on remote machines via SSH.
+It doesn't have to be a game server i guess it can just start containers... but I made it to run game servers
 
 ## Features
 
