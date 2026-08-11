@@ -24,20 +24,20 @@ Edit `config.json` with your bot token and server details:
 ```json
 {
   "discord-token": "your-bot-token-here",
-  "public-ip": "165.245.205.138",
+  "public-ip": "36.255.112.140",
   "servers": [
     {
       "name": "minecraft",
-      "host": "192.168.1.11",
-      "ssh-user": "server",
+      "host": "192.168.1.110",
+      "ssh-user": "username",
       "ssh-password": "password",
       "container-name": "minecraft",
       "port": 25565
     },
     {
       "name": "valheim",
-      "host": "192.168.1.11",
-      "ssh-user": "server",
+      "host": "192.168.1.111",
+      "ssh-user": "username",
       "ssh-password": "password",
       "container-name": "valheim",
       "port": 2456,
