@@ -1,0 +1,4 @@
+config.json
+*.exe
+*.exe~
+.DS_Store
