@@ -5,36 +5,24 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
-
-	"aviary/bot"
-	"aviary/command"
-	"aviary/config"
-	"aviary/server"
 )
 
 func main() {
-	cfg, err := config.Load("config.json")
-	if err != nil {
-		log.Fatalf("failed to load config: %v", err)
+	appConfiguration, loadError := loadConfiguration("config.json")
+	if loadError != nil {
+		log.Fatalf("failed to load config: %v", loadError)
 	}
 
-	manager := server.New()
-	handler := &command.Handler{
-		Cfg:     cfg,
-		Manager: manager,
+	discordBot := newDiscordBot(appConfiguration.DiscordBotToken, appConfiguration)
+
+	if startError := discordBot.start(); startError != nil {
+		log.Fatalf("failed to start bot: %v", startError)
 	}
 
-	b := bot.New(cfg.DiscordToken, handler)
-	handler.Session = b.Session
-
-	if err := b.Start(); err != nil {
-		log.Fatalf("failed to start bot: %v", err)
-	}
-
-	quit := make(chan os.Signal, 1)
-	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
-	<-quit
+	shutdownSignal := make(chan os.Signal, 1)
+	signal.Notify(shutdownSignal, syscall.SIGINT, syscall.SIGTERM)
+	<-shutdownSignal
 
 	log.Println("shutting down...")
-	b.Close()
+	discordBot.close()
 }
